@@ -24,7 +24,7 @@ I work across the whole stack of multi-tenant SaaS products: Laravel and Node.js
 
 ## What I build
 
-<table>
+<table width="100%">
   <tr>
     <td width="33%" valign="top">
       <b>Backend</b>
@@ -59,11 +59,3 @@ I work across the whole stack of multi-tenant SaaS products: Laravel and Node.js
   </tr>
 </table>
 
-<br/>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/github-contribution-grid-snake-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating Ram's contribution graph"/>
-  </picture>
-</p>
