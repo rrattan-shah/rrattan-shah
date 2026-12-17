@@ -1,10 +1,6 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/contributions.svg" width="100%" alt="Ram's GitHub contributions over the last year"/>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/portrait.svg" width="49%" alt="Dithered terminal-style portrait of Ram"/>
-  <img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/neofetch.svg" width="49%" alt="neofetch card: Full Stack Software Engineer working in PHP, Laravel, Node.js, React, TypeScript, Angular, Flutter, MySQL and MongoDB"/>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/portrait-light.svg"/><img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/portrait.svg" width="49%" alt="Dithered terminal-style portrait of Ram"/></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/neofetch-light.svg"/><img src="https://raw.githubusercontent.com/rrattan-shah/rrattan-shah/output/neofetch.svg" width="49%" alt="neofetch card: Full Stack Software Engineer working in PHP, Laravel, Node.js, React, TypeScript, Angular, Flutter, MySQL and MongoDB"/></picture>
 </p>
 
 <h3 align="center">Full Stack Software Engineer</h3>
@@ -19,7 +15,7 @@ I work across the whole stack of multi-tenant SaaS products: Laravel and Node.js
 ## Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=php,laravel,nodejs,ts,js,react,angular,flutter,dart,mysql,mongodb,docker,git,linux,vite,jest&perline=8" alt="PHP, Laravel, Node.js, TypeScript, JavaScript, React, Angular, Flutter, Dart, MySQL, MongoDB, Docker, Git, Linux, Vite, Jest"/>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?theme=light&i=php,laravel,nodejs,ts,js,react,angular,flutter,dart,mysql,mongodb,docker,git,linux,vite,jest&perline=8"/><img src="https://skillicons.dev/icons?i=php,laravel,nodejs,ts,js,react,angular,flutter,dart,mysql,mongodb,docker,git,linux,vite,jest&perline=8" alt="PHP, Laravel, Node.js, TypeScript, JavaScript, React, Angular, Flutter, Dart, MySQL, MongoDB, Docker, Git, Linux, Vite, Jest"/></picture>
 </p>
 
 ## What I build
