@@ -22,9 +22,15 @@ USER = "rrattan-shah"
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 
-BG, SURFACE, LINE = "#0d1117", "#161b22", "#30363d"
-INK, MUTED, ACCENT = "#e6edf3", "#8b949e", "#7ee2b8"
-LEVELS = ["#161b22", "#123b30", "#1c6650", "#35a37f", "#7ee2b8"]
+THEMES = {
+    "dark": dict(BG="#0d1117", SURFACE="#161b22", LINE="#30363d", INK="#e6edf3", MUTED="#8b949e", ACCENT="#7ee2b8",
+                 LEVELS=["#161b22", "#123b30", "#1c6650", "#35a37f", "#7ee2b8"],
+                 TINT="0.70 0 0 0 0.05  0.76 0 0 0 0.07  0.78 0 0 0 0.09  0 0 0 1 0"),
+    "light": dict(BG="#ffffff", SURFACE="#f6f8fa", LINE="#d0d7de", INK="#1f2328", MUTED="#59636e", ACCENT="#1a7f5a",
+                  LEVELS=["#eff2f5", "#b5ead3", "#6fcfa6", "#2fa37a", "#1a7f5a"],
+                  TINT="0.84 0 0 0 0.12  0.83 0 0 0 0.14  0.82 0 0 0 0.16  0 0 0 1 0"),
+}
+globals().update(THEMES["dark"])
 
 CARD_W, CARD_H = 420, 460
 
@@ -125,7 +131,7 @@ def portrait(avatar_url, name):
     data = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
     size, ix, iy = 372, 24, 50
     tint = ('<filter id="tint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" '
-            'values="0.70 0 0 0 0.05  0.76 0 0 0 0.07  0.78 0 0 0 0.09  0 0 0 1 0"/></filter>'
+            f'values="{TINT}"/></filter>'
             f'<clipPath id="img"><rect x="{ix}" y="{iy}" width="{size}" height="{size}"/></clipPath>')
     body = f"""<image x="{ix}" y="{iy}" width="{size}" height="{size}" image-rendering="pixelated" filter="url(#tint)" href="{data}" xlink:href="{data}"><title>Dithered portrait of {html.escape(name)}</title></image>
 <style>.wipe{{animation:wipe 1.8s cubic-bezier(.65,0,.35,1) backwards}}@keyframes wipe{{from{{transform:translateY(0)}}to{{transform:translateY({size}px)}}}}
@@ -164,9 +170,10 @@ def main():
         weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}""", login=USER)["user"]
     name = data["name"] or data["login"]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "contributions.svg").write_text(contributions(data["contributionsCollection"]["contributionCalendar"]), encoding="utf-8")
-    (OUT / "portrait.svg").write_text(portrait(data["avatarUrl"], name), encoding="utf-8")
-    (OUT / "neofetch.svg").write_text(neofetch(data["login"]), encoding="utf-8")
+    for theme, suffix in (("dark", ""), ("light", "-light")):
+        globals().update(THEMES[theme])
+        (OUT / f"portrait{suffix}.svg").write_text(portrait(data["avatarUrl"], name), encoding="utf-8")
+        (OUT / f"neofetch{suffix}.svg").write_text(neofetch(data["login"]), encoding="utf-8")
     print("wrote", *sorted(p.name for p in OUT.glob("*.svg")))
 
 
